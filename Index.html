@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosé English Academy — Dual Track</title>
+<style>
+:root{--pink:#e98fb4;--pink2:#f8dce8;--rose:#b85f88;--ink:#453541;--muted:#8d7b87;--cream:#fff9fc;--line:#f0dce6;--white:#fff;--lav:#eee8f8;--green:#6c9b83;--shadow:0 12px 34px rgba(170,103,139,.10)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8fb,#fff 55%,#fff4f8);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#fff;border-right:1px solid var(--line);padding:26px 17px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 10px 28px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#f6bfd5,#df80aa);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 7px 15px #e9b6cc}.brand b{font-family:Georgia,serif;font-size:17px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;margin-top:3px}
+.navlabel{font-size:10px;letter-spacing:1.6px;color:#b49daa;padding:14px 12px 8px;font-weight:800}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:13px;background:transparent;color:#806d79;text-align:left;margin:3px 0;font-size:13px}.nav button.active,.nav button:hover{background:#fff0f6;color:#a94f7a;font-weight:700}.nav .ico{width:20px;text-align:center;font-size:16px}.sidefoot{position:absolute;bottom:22px;left:22px;right:22px;background:#fff5f9;border-radius:16px;padding:14px;font-size:11px;color:#967b89;line-height:1.6}
+main{padding:28px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--rose);font-weight:800}.top h1{font:30px Georgia,serif;margin:5px 0 0}.date{font-size:12px;color:var(--muted);background:white;border:1px solid var(--line);padding:10px 14px;border-radius:30px}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:17px}.hero{background:linear-gradient(115deg,#f7d5e3,#fbeaf1 62%,#eee7f7);border-radius:24px;padding:27px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;overflow:hidden;position:relative;box-shadow:var(--shadow)}.hero:after{content:"✿";position:absolute;font-size:170px;color:#fff8;right:7%;top:-34px}.hero h2{font:30px Georgia,serif;margin:8px 0}.hero p{color:#806a78;font-size:13px;line-height:1.7;max-width:530px}.pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:30px;background:#fff9;color:#a34e79;font-size:10px;font-weight:800;letter-spacing:.8px}.heroStats{z-index:1;align-self:center;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#fff9;border:1px solid #fff9;border-radius:16px;padding:15px}.stat strong{display:block;font:27px Georgia,serif;color:#a44f79}.stat span{font-size:10px;color:#8c7181}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));margin:17px 0}.card{background:white;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow)}.card h3{font:19px Georgia,serif;margin:4px 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.6}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:27px 0 13px}.sectionhead h2{font:23px Georgia,serif;margin:0}.sectionhead small{color:var(--muted);font-size:11px}
+.btn{background:var(--rose);color:white;padding:10px 15px;border-radius:12px;font-size:12px;font-weight:700}.btn.soft{background:#fff0f6;color:#a44f79;border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.countdown{display:flex;gap:8px;margin:15px 0}.timebox{background:#fff;border:1px solid #f2dce7;border-radius:13px;padding:10px 12px;min-width:62px;text-align:center}.timebox b{font:24px Georgia,serif;color:#a64f7c;display:block}.timebox span{font-size:9px;color:var(--muted);letter-spacing:1px}
+.progress{height:7px;background:#f8eaf0;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#e58db4,#c78bc6);border-radius:10px}
+.two{grid-template-columns:1.2fr .8fr}.vocabrow{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid #f6eaf0}.vocabrow:last-child{border:0}.word{font-weight:800;color:#9f4c76}.tag{font-size:10px;padding:4px 8px;border-radius:20px;background:#fff0f6;color:#a44f79}
+.track{display:grid;grid-template-columns:1fr 1fr;gap:14px}.trackbox{padding:18px;border-radius:17px;border:1px solid var(--line);background:#fff}.trackbox.a{background:linear-gradient(140deg,#fff,#fff5f8)}.trackbox.b{background:linear-gradient(140deg,#fff,#f6f1fb)}.trackbox h3{font:20px Georgia,serif;margin:8px 0}.unitlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.unit{border:1px solid var(--line);border-radius:16px;background:white;padding:15px;text-align:left;min-height:118px}.unit:hover{border-color:#e3a5c2;transform:translateY(-1px)}.unit b{display:block;font:18px Georgia,serif;color:#a54e7b;margin:6px 0}.unit small{color:var(--muted);font-size:10px}.unit p{font-size:11px;color:#806f79;margin:7px 0 0}
+.field{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:#dc91b2;box-shadow:0 0 0 3px #fbeaf1}label{font-size:11px;color:#8d7181;font-weight:700;display:block;margin:10px 0 6px}
+.quizq{padding:16px 0;border-bottom:1px solid var(--line)}.quizq p{font-size:13px;font-weight:700}.option{display:block;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin:7px 0;font-size:12px;cursor:pointer}.option:has(input:checked){background:#fff0f6;border-color:#dc91b2}.result{padding:13px;border-radius:12px;background:#f5eef9;color:#725b83;font-size:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:#9d7186;font-size:10px;letter-spacing:.8px}
+.notice{background:#fff5f9;border:1px dashed #e7b5cb;border-radius:14px;padding:14px;color:#8b6679;font-size:12px;line-height:1.6}
+footer{text-align:center;color:#b49daa;font-size:10px;padding:35px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:5px 8px 10px}.nav{display:flex;overflow:auto}.navlabel,.sidefoot{display:none}.nav button{min-width:max-content;padding:9px}.hero{grid-template-columns:1fr}.heroStats{max-width:400px}.cards{grid-template-columns:1fr}.two{grid-template-columns:1fr}.unitlist{grid-template-columns:repeat(2,1fr)}main{padding:20px 15px}.top h1{font-size:25px}}
+@media(max-width:480px){.track{grid-template-columns:1fr}.unitlist{grid-template-columns:1fr 1fr}.hero h2{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="logo">✿</div><div><b>Rosé English</b><small>ACADEMY · 2027</small></div></div>
+  <div class="navlabel">YOUR LEARNING SPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span> Overview</button>
+    <button data-page="learn"><span class="ico">♡</span> Learning path</button>
+    <button data-page="vocab"><span class="ico">✎</span> Daily vocabulary</button>
+    <button data-page="practice"><span class="ico">✧</span> Practice & tests</button>
+    <button data-page="progress"><span class="ico">▥</span> My progress</button>
+    <button data-page="settings"><span class="ico">⚙</span> Settings</button>
+  </nav>
+  <div class="sidefoot">“Little by little, one travels far.”<br><b>One word. One lesson. One step closer.</b></div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">A LITTLE PROGRESS EVERY DAY</div><h1 id="pageTitle">Good morning, scholar ♡</h1></div><div class="date" id="today"></div></div>
+
+  <section class="page active" id="home">
+    <div class="hero">
+      <div><span class="pill">YOUR 2027 EXAM JOURNEY</span><h2>Dream big, study beautifully.</h2><p>A personalized English learning space for the Grade 10 entrance exam and the gifted-school challenge. Built on Global Success, expanded for advanced English.</p><div class="countdown" id="countdown"></div><button class="btn" onclick="showPage('learn')">Continue learning →</button></div>
+      <div class="heroStats"><div class="stat"><strong id="learnedCount">0</strong><span>WORDS LEARNED</span></div><div class="stat"><strong id="streak">1</strong><span>SETS COMPLETED</span></div><div class="stat"><strong>12</strong><span>CORE UNITS</span></div><div class="stat"><strong>2</strong><span>EXAM TRACKS</span></div></div>
+    </div>
+    <div class="cards grid">
+      <div class="card"><span class="pill">TODAY'S MISSION</span><h3>5 words a day</h3><p class="muted">Learn five useful words with definitions, collocations and examples.</p><div class="progress"><i id="vocabProgress" style="width:0%"></i></div><small class="muted" id="vocabStatus">0 / 5 completed</small><p><button class="btn soft" onclick="showPage('vocab')">Open vocabulary</button></p></div>
+      <div class="card"><span class="pill">SPACED REVIEW</span><h3 id="reviewTitle">Tomorrow's recall</h3><p class="muted" id="reviewText">Tomorrow, turn today's five words into your own sentences. Your review set will appear automatically.</p><button class="btn soft" onclick="showPage('vocab')">Review words</button></div>
+      <div class="card"><span class="pill">WEEKLY CHECKPOINT</span><h3>Weekly assessment</h3><p class="muted">Check vocabulary, grammar and exam-style reasoning. Your results help identify what to revisit.</p><button class="btn soft" onclick="showPage('practice')">Take a mini test</button></div>
+    </div>
+    <div class="sectionhead"><h2>Two paths, one goal</h2><small>Balanced preparation</small></div>
+    <div class="track">
+      <div class="trackbox a"><span class="pill">TRACK A</span><h3>Grade 10 Entrance</h3><p class="muted">Build accuracy and confidence in core grammar, vocabulary, pronunciation, reading and sentence structures.</p><b>Foundation → Fluency → Exam readiness</b></div>
+      <div class="trackbox b"><span class="pill">TRACK B · ADVANCED</span><h3>Gifted-school challenge</h3><p class="muted">Stretch lexical range, word formation, collocations, error recognition, academic reading and sentence transformation.</p><b>Precision → Depth → Higher-level application</b></div>
+    </div>
+    <div class="sectionhead"><h2>PTNK mock exam blueprint</h2><small>Based on the sample you uploaded</small></div>
+    <div class="card"><table><thead><tr><th>SECTION</th><th>QUESTIONS</th><th>POINTS</th></tr></thead><tbody>
+    <tr><td>Pronunciation + stress</td><td>1–4</td><td>0.8</td></tr><tr><td>Lexical – grammar</td><td>5–15</td><td>2.2</td></tr><tr><td>Error recognition</td><td>16–20</td><td>1.0</td></tr><tr><td>Reading comprehension</td><td>21–28</td><td>1.4</td></tr><tr><td>Cloze passage</td><td>29–35</td><td>1.4</td></tr><tr><td>Word formation</td><td>36–43</td><td>1.6</td></tr><tr><td>Sentence transformation</td><td>44–50</td><td>1.4</td></tr><tr><th>TOTAL</th><th>50 questions · 60 minutes</th><th>10.0</th></tr></tbody></table></div>
+  </section>
+
+  <section class="page" id="learn">
+    <div class="sectionhead"><h2>Your learning path</h2><small>Global Success · 12 Units + 4 Reviews</small></div>
+    <div class="notice">Global Success is the curriculum foundation. Advanced practice is layered on top to prepare for more demanding entrance and gifted-school questions. Unit names follow the textbook; supplementary vocabulary and exam skills are clearly marked as extensions.</div>
+    <div class="unitlist" id="units"></div>
+    <div class="card" id="unitDetail" style="margin-top:16px"><h3>Choose a unit to begin ♡</h3><p class="muted">Each unit includes detailed explanations, examples, guided practice and an advanced challenge.</p></div>
+  </section>
+
+  <section class="page" id="vocab">
+    <div class="sectionhead"><h2>Daily vocabulary journal</h2><small>5 words · every day</small></div>
+    <div class="notice" id="reviewBanner">Your daily learning set is ready. Complete today's five words, then write your own sentences tomorrow. This browser stores progress locally.</div>
+    <div class="grid two" style="margin-top:15px">
+      <div class="card"><span class="pill">TODAY'S FIVE</span><h3 id="vocabDayTitle">Daily word set</h3><div id="wordList"></div><div style="margin-top:14px"><button class="btn" onclick="completeVocab()">Mark today's set complete</button></div><p class="muted" id="vocabFeedback"></p></div>
+      <div class="card"><span class="pill">YESTERDAY'S REVIEW</span><h3>Use the words in context</h3><p class="muted">Write one original sentence for each word. Try to show meaning, grammar and natural usage.</p><div id="reviewList"></div><button class="btn soft" style="margin-top:12px" onclick="saveReview()">Save sentence practice</button><p class="muted" id="reviewFeedback"></p></div>
+    </div>
+    <div class="sectionhead"><h2>Vocabulary bank</h2><small>Seeded from exam themes + advanced extensions</small></div><div class="card" id="bank"></div>
+  </section>
+
+  <section class="page" id="practice">
+    <div class="sectionhead"><h2>Practice & assessment</h2><small>Learn it · Apply it · Prove it</small></div>
+    <div class="track">
+      <div class="trackbox a"><span class="pill">TRACK A</span><h3>Core knowledge check</h3><p class="muted">Short questions on grammar and vocabulary from the school curriculum.</p><button class="btn soft" onclick="startQuiz('core')">Start core quiz</button></div>
+      <div class="trackbox b"><span class="pill">TRACK B</span><h3>Advanced challenge</h3><p class="muted">Lexical-grammar, word formation, collocations and contextual reasoning.</p><button class="btn" onclick="startQuiz('advanced')">Start advanced quiz</button></div>
+    </div>
+    <div class="card" style="margin-top:17px"><div class="sectionhead" style="margin-top:0"><h2 id="quizTitle">Weekly mini assessment</h2><small id="quizMeta">5 questions · instant feedback</small></div><div id="quizArea"><p class="muted">Choose a track above to begin. The full PTNK mock format is 50 questions in 60 minutes, based on the sample provided.</p></div></div>
+    <div class="notice" style="margin-top:15px"><b>Assessment design note:</b> The uploaded PTNK paper is a mock examination, not proof that every future official paper will use an identical format. This prototype uses its blueprint as a practice target.</div>
+  </section>
+
+  <section class="page" id="progress">
+    <div class="sectionhead"><h2>Your progress</h2><small>Small steps add up</small></div>
+    <div class="cards grid"><div class="card"><span class="pill">VOCABULARY</span><h3 id="pWords">0 words</h3><p class="muted">Completed daily sets</p></div><div class="card"><span class="pill">PRACTICE</span><h3 id="pTests">0 tests</h3><p class="muted">Recorded quiz attempts</p></div><div class="card"><span class="pill">BEST SCORE</span><h3 id="pBest">—</h3><p class="muted">Across saved mini tests</p></div></div>
+    <div class="card"><h3>Assessment history</h3><div id="history" class="muted">No tests completed yet. Your first result will appear here.</div></div>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="sectionhead"><h2>Personal study settings</h2><small>Make the plan yours</small></div>
+    <div class="card" style="max-width:650px">
+      <label>Target exam date</label><input class="field" type="date" id="examDate">
+      <label>Target school / exam</label><input class="field" id="target" value="Grade 10 + Phổ thông Năng khiếu">
+      <label>Daily vocabulary target</label><input class="field" value="5 words" disabled>
+      <label>Learning style</label><input class="field" value="Detailed Tutor · step-by-step explanations" disabled>
+      <p><button class="btn" onclick="saveSettings()">Save settings</button></p><p class="muted" id="settingsFeedback">Your settings are saved in this browser only.</p>
+    </div>
+  </section>
+  <footer>ROSÉ ENGLISH ACADEMY · Learn with intention, grow with confidence ♡</footer>
+</main>
+</div>
+<script>
+const units=[
+["Local Community","Community life · traditional crafts","Phrasal verbs, question words and to-infinitive (textbook-based review)"],
+["City Life","Urban issues · city features","Comparatives and language structures"],
+["Healthy Living for Teens","Health · habits · school life","Modal verbs and conditional structures"],
+["Remembering the Past","Past lifestyles · memories","Past continuous and wish structures"],
+["Our Experiences","Experiences · feelings","Present perfect"],
+["Vietnamese Lifestyle: Then and Now","Lifestyle changes · generations","Verb patterns: to-infinitive and V-ing"],
+["Natural Wonders of the World","Nature · landscapes · conservation","Reported questions and related structures"],
+["Tourism","Travel · destinations · experiences","Relative pronouns and clauses"],
+["World Englishes","Languages · communication","Defining relative clauses"],
+["Planet Earth","Environment · habitats · biodiversity","Non-defining relative clauses"],
+["Electronic Devices","Technology · digital life","Suggestions and recommendations"],
+["Career Choices","Jobs · skills · future plans","Adverbial clauses of concession, result and reason"]
+];
+const wordSets=[
+[{w:"sustainable",p:"/səˈsteɪ.nə.bəl/",t:"adj.",m:"bền vững",e:"The city needs a more sustainable transport system.",c:"sustainable development"},{w:"biodiversity",p:"/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/",t:"n.",m:"đa dạng sinh học",e:"Deforestation threatens biodiversity.",c:"protect biodiversity"},{w:"marginalized",p:"/ˈmɑː.dʒɪ.nə.laɪzd/",t:"adj.",m:"bị gạt ra bên lề",e:"The project supports marginalized communities.",c:"marginalized groups"},{w:"consensus",p:"/kənˈsen.səs/",t:"n.",m:"sự đồng thuận",e:"The team reached a consensus.",c:"reach a consensus"},{w:"mitigate",p:"/ˈmɪt.ɪ.ɡeɪt/",t:"v.",m:"giảm thiểu",e:"Planting trees can mitigate air pollution.",c:"mitigate the impact"}],
+[{w:"resilience",p:"/rɪˈzɪl.i.əns/",t:"n.",m:"khả năng phục hồi",e:"Resilience helps teenagers cope with challenges.",c:"emotional resilience"},{w:"compulsive",p:"/kəmˈpʌl.sɪv/",t:"adj.",m:"cưỡng bách, khó kiểm soát",e:"Compulsive use of social media can affect sleep.",c:"compulsive behaviour"},{w:"inadequacy",p:"/ɪnˈæd.ɪ.kwə.si/",t:"n.",m:"sự thiếu hụt; cảm giác không đủ tốt",e:"Constant comparison may create feelings of inadequacy.",c:"feelings of inadequacy"},{w:"proficiency",p:"/prəˈfɪʃ.ən.si/",t:"n.",m:"sự thành thạo",e:"Regular practice improves language proficiency.",c:"language proficiency"},{w:"alleviate",p:"/əˈliː.vi.eɪt/",t:"v.",m:"làm dịu, giảm nhẹ",e:"Exercise may alleviate stress.",c:"alleviate pressure"}],
+[{w:"deteriorate",p:"/dɪˈtɪə.ri.ə.reɪt/",t:"v.",m:"xấu đi, suy giảm",e:"Air quality may deteriorate in winter.",c:"conditions deteriorate"},{w:"consecutive",p:"/kənˈsek.jə.tɪv/",t:"adj.",m:"liên tiếp",e:"She studied for three consecutive hours.",c:"consecutive days"},{w:"inevitable",p:"/ɪnˈev.ɪ.tə.bəl/",t:"adj.",m:"không thể tránh khỏi",e:"Some changes are inevitable.",c:"an inevitable consequence"},{w:"allocate",p:"/ˈæl.ə.keɪt/",t:"v.",m:"phân bổ",e:"Schools should allocate more time to reading.",c:"allocate resources"},{w:"controversial",p:"/ˌkɒn.trəˈvɜː.ʃəl/",t:"adj.",m:"gây tranh cãi",e:"Screen time is a controversial topic.",c:"a controversial issue"}],
+[{w:"meticulous",p:"/məˈtɪk.jə.ləs/",t:"adj.",m:"tỉ mỉ, cẩn thận",e:"A meticulous review can reveal small errors.",c:"meticulous attention to detail"},{w:"ambiguous",p:"/æmˈbɪɡ.ju.əs/",t:"adj.",m:"mơ hồ, đa nghĩa",e:"The instructions were ambiguous.",c:"an ambiguous statement"},{w:"substantial",p:"/səbˈstæn.ʃəl/",t:"adj.",m:"đáng kể, lớn",e:"The policy brought substantial improvements.",c:"substantial evidence"},{w:"undermine",p:"/ˌʌn.dəˈmaɪn/",t:"v.",m:"làm suy yếu",e:"False information can undermine public trust.",c:"undermine confidence"},{w:"compelling",p:"/kəmˈpel.ɪŋ/",t:"adj.",m:"thuyết phục, hấp dẫn",e:"The writer presents a compelling argument.",c:"compelling evidence"}],
+[{w:"obstacle",p:"/ˈɒb.stə.kəl/",t:"n.",m:"trở ngại",e:"Lack of funding remains a major obstacle.",c:"overcome an obstacle"},{w:"inequality",p:"/ˌɪn.ɪˈkwɒl.ə.ti/",t:"n.",m:"sự bất bình đẳng",e:"Education can help reduce inequality.",c:"social inequality"},{w:"contribute",p:"/kənˈtrɪb.juːt/",t:"v.",m:"đóng góp",e:"Every student can contribute to the discussion.",c:"contribute to society"},{w:"widespread",p:"/ˈwaɪd.spred/",t:"adj.",m:"phổ biến, rộng khắp",e:"The issue has attracted widespread attention.",c:"widespread concern"},{w:"conservation",p:"/ˌkɒn.səˈveɪ.ʃən/",t:"n.",m:"sự bảo tồn",e:"Wildlife conservation requires long-term planning.",c:"wildlife conservation"}],
+[{w:"persuasive",p:"/pəˈsweɪ.sɪv/",t:"adj.",m:"có sức thuyết phục",e:"She made a persuasive argument.",c:"persuasive argument"},{w:"significant",p:"/sɪɡˈnɪf.ɪ.kənt/",t:"adj.",m:"đáng kể, quan trọng",e:"The project had a significant impact.",c:"significant impact"},{w:"efficient",p:"/ɪˈfɪʃ.ənt/",t:"adj.",m:"hiệu quả",e:"An efficient system saves time.",c:"highly efficient"},{w:"interpret",p:"/ɪnˈtɜː.prɪt/",t:"v.",m:"diễn giải",e:"Readers may interpret the poem differently.",c:"interpret evidence"},{w:"assumption",p:"/əˈsʌmp.ʃən/",t:"n.",m:"giả định",e:"The conclusion is based on a false assumption.",c:"make an assumption"}],
+[{w:"consequence",p:"/ˈkɒn.sɪ.kwəns/",t:"n.",m:"hệ quả",e:"Every decision has a consequence.",c:"face the consequences"},{w:"prioritize",p:"/praɪˈɒr.ɪ.taɪz/",t:"v.",m:"ưu tiên",e:"Students should prioritize their tasks.",c:"prioritize learning"},{w:"notion",p:"/ˈnəʊ.ʃən/",t:"n.",m:"khái niệm, quan niệm",e:"The passage challenges the notion of success.",c:"the notion that"},{w:"incentive",p:"/ɪnˈsen.tɪv/",t:"n.",m:"động lực, sự khuyến khích",e:"The scholarship is an incentive to study harder.",c:"financial incentive"},{w:"acquire",p:"/əˈkwaɪər/",t:"v.",m:"tiếp thu, đạt được",e:"Children acquire language through interaction.",c:"acquire knowledge"}]
+];
+let state=JSON.parse(localStorage.getItem("roseState")||'{"completedSets":[],"tests":[],"reviewAnswers":{},"examDate":"2027-06-01","target":"Grade 10 + Phổ thông Năng khiếu"}');
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const dayIndex=()=>Math.floor((new Date(todayKey())-new Date("2026-12-03"))/86400000);
+const setIndex=()=>Math.max(0,Math.floor(dayIndex()/1))%wordSets.length;
+function save(){localStorage.setItem("roseState",JSON.stringify(state))}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("pageTitle").textContent=({home:"Good morning, scholar ♡",learn:"Your learning path",vocab:"Daily vocabulary journal",practice:"Practice & assessment",progress:"Your progress",settings:"Study settings"})[id];if(id==="progress")renderProgress()}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.getElementById("today").textContent=new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+function renderCountdown(){let d=new Date(state.examDate+"T00:00:00"),n=new Date(),diff=Math.max(0,d-n);let days=Math.floor(diff/86400000),hrs=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);document.getElementById("countdown").innerHTML=[["DAYS",days],["HRS",hrs],["MIN",mins],["SEC",secs]].map(x=>`<div class="timebox"><b>${String(x[1]).padStart(2,"0")}</b><span>${x[0]}</span></div>`).join("")}
+function renderHome(){renderCountdown();setInterval(renderCountdown,1000);let done=state.completedSets.length;document.getElementById("learnedCount").textContent=done*5;document.getElementById("streak").textContent=done;document.getElementById("vocabProgress").style.width=(state.completedSets.includes(todayKey())?100:0)+"%";document.getElementById("vocabStatus").textContent=state.completedSets.includes(todayKey())?"5 / 5 completed":"0 / 5 completed";document.getElementById("pWords").textContent=done*5+" words";document.getElementById("pTests").textContent=state.tests.length+" tests"}
+function renderUnits(){document.getElementById("units").innerHTML=units.map((u,i)=>`<button class="unit" onclick="openUnit(${i})"><small>UNIT ${String(i+1).padStart(2,"0")}</small><b>${u[0]}</b><p>${u[1]}</p></button>`).join("")+["Review 1 · Units 1–3","Review 2 · Units 4–6","Review 3 · Units 7–9","Review 4 · Units 10–12"].map((x,i)=>`<button class="unit" onclick="openReview(${i+1})"><small>CHECKPOINT</small><b>${x}</b><p>Consolidation and mixed practice</p></button>`).join("")}
+function openUnit(i){let u=units[i];document.getElementById("unitDetail").innerHTML=`<span class="pill">UNIT ${i+1} · DETAILED TUTOR</span><h3>${u[0]}</h3><p class="muted"><b>Book foundation:</b> ${u[1]}</p><p class="muted"><b>Language focus:</b> ${u[2]}</p><div class="notice">Lesson sequence: warm-up → vocabulary in context → detailed grammar explanation → guided examples → independent practice → advanced exam challenge. The exact textbook exercises should be completed alongside this learning path.</div><h3 style="margin-top:18px">Learning objectives</h3><ul class="muted"><li>Understand and explain the core language point.</li><li>Use topic vocabulary in original sentences.</li><li>Recognize common distractors and recurring errors.</li><li>Transfer the knowledge to higher-level exam questions.</li></ul><button class="btn" onclick="showPage('vocab')">Study today's words →</button>`}
+function openReview(n){document.getElementById("unitDetail").innerHTML=`<span class="pill">REVIEW ${n}</span><h3>Consolidation checkpoint</h3><p class="muted">Review the vocabulary, grammar and skills from Units ${(n-1)*3+1}–${n*3}. Complete a mixed quiz and revisit errors before moving forward.</p>`}
+function currentSet(){return wordSets[setIndex()]}
+function renderVocab(){let set=currentSet();document.getElementById("vocabDayTitle").textContent="Day "+(dayIndex()+1)+" · Five focus words";document.getElementById("wordList").innerHTML=set.map((x,i)=>`<div class="vocabrow"><div><div class="word">${i+1}. ${x.w} <span class="tag">${x.t}</span></div><div class="muted">${x.p} · ${x.m}</div><div class="muted"><i>${x.e}</i><br><b>Collocation:</b> ${x.c}</div></div><span class="tag">+1</span></div>`).join("");let prev=wordSets[(setIndex()-1+wordSets.length)%wordSets.length];document.getElementById("reviewList").innerHTML=prev.map((x,i)=>`<div style="margin:12px 0"><b class="word">${x.w}</b><textarea class="field" rows="2" placeholder="Write an original sentence using ${x.w}..." id="rev${i}">${state.reviewAnswers[todayKey()+"_"+i]||""}</textarea></div>`).join("");document.getElementById("reviewBanner").textContent="Review yesterday's five words by writing original sentences. Then learn today's five new words. The review set changes automatically with the date.";document.getElementById("vocabFeedback").textContent=state.completedSets.includes(todayKey())?"Today's vocabulary set is completed.":""}
+function completeVocab(){if(!state.completedSets.includes(todayKey()))state.completedSets.push(todayKey());save();renderVocab();renderHome();document.getElementById("vocabFeedback").textContent="Lovely work — today's five-word set is marked complete ♡"}
+function saveReview(){for(let i=0;i<5;i++)state.reviewAnswers[todayKey()+"_"+i]=document.getElementById("rev"+i).value;save();document.getElementById("reviewFeedback").textContent="Your sentences are saved in this browser. Read them aloud and check that each word is used naturally."}
+function renderBank(){document.getElementById("bank").innerHTML=wordSets.flat().map(x=>`<div class="vocabrow"><div><b class="word">${x.w}</b> <span class="muted">${x.t} · ${x.m}</span><div class="muted">${x.c}</div></div><span class="tag">Advanced</span></div>`).join("")}
+const quizzes={core:[["Choose the correct form: She ___ in this city since 2020.",["lives","has lived","is living","lived"],1,"Present perfect connects a past starting point with the present."],["If it rains tomorrow, we ___ at home.",["stay","stayed","will stay","would stay"],2,"First conditional: If + present simple, will + infinitive."],["The book ___ by millions of readers.",["has read","has been read","read","is reading"],1,"Present perfect passive: has/have been + past participle."],["He asked me where I ___.",["live","lived","am living","will live"],1,"Reported questions generally use statement word order and backshift when appropriate."],["Choose the correct relative pronoun: The girl ___ won is my friend.",["which","whose","who","where"],2,"Who refers to people as the subject of a relative clause."]],advanced:[["The new policy aims to ___ the adverse effects of air pollution.",["alleviate","allocate","obstruct","derive"],0,"Alleviate means to make a problem or suffering less severe."],["The committee failed to reach a ___ after hours of discussion.",["consensus","controversy","consequence","conscience"],0,"Reach a consensus = arrive at general agreement."],["Choose the correct word form: The region is known for its rich ___. (DIVERSE)",["diversity","diverse","diversify","diversely"],0,"The adjective rich is followed by a noun: diversity."],["Which sentence is grammatically correct?",["Despite of the rain, we continued.","Although the rain, we continued.","Despite the heavy rain, we continued.","In spite the rain, we continued."],2,"Despite + noun phrase; although + clause; in spite of + noun phrase."],["Her explanation was so ___ that even the critics accepted it.",["compel","compelling","compulsion","compelled"],1,"Compelling is an adjective meaning convincing or persuasive."]]};
+let activeQuiz=[];
+function startQuiz(type){activeQuiz=quizzes[type];document.getElementById("quizTitle").textContent=type==="core"?"Core knowledge check":"Advanced challenge";document.getElementById("quizMeta").textContent="5 questions · choose one answer each";document.getElementById("quizArea").innerHTML=activeQuiz.map((q,i)=>`<div class="quizq"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}<div id="ex${i}" class="muted"></div></div>`).join("")+`<button class="btn" style="margin-top:15px" onclick="submitQuiz()">Submit answers</button><div id="quizResult"></div>`}
+function submitQuiz(){let score=0;activeQuiz.forEach((q,i)=>{let a=document.querySelector(`input[name=q${i}]:checked`);let ok=a&&Number(a.value)===q[2];if(ok)score++;document.getElementById("ex"+i).innerHTML=`<b style="color:${ok?"#54866c":"#b45d82"}">${ok?"Correct":"Review this point"}</b> · ${q[3]}`});let pct=Math.round(score/activeQuiz.length*100);state.tests.push({date:todayKey(),score,pct});save();document.getElementById("quizResult").innerHTML=`<div class="result"><b>Your score: ${score}/${activeQuiz.length} (${pct}%)</b><br>${pct>=80?"Excellent work. Keep stretching your skills.":pct>=60?"Good effort. Review the explanations and retry later.":"This is useful diagnostic information. Revisit the lessons before trying again."}</div>`;renderProgress()}
+function renderProgress(){document.getElementById("pWords").textContent=state.completedSets.length*5+" words";document.getElementById("pTests").textContent=state.tests.length+" tests";let best=state.tests.length?Math.max(...state.tests.map(t=>t.pct))+"%":"—";document.getElementById("pBest").textContent=best;document.getElementById("history").innerHTML=state.tests.length?`<table><tr><th>DATE</th><th>SCORE</th><th>RESULT</th></tr>${state.tests.slice().reverse().map(t=>`<tr><td>${t.date}</td><td>${t.score}/5</td><td>${t.pct}%</td></tr>`).join("")}</table>`:"No tests completed yet. Your first result will appear here."}
+function saveSettings(){state.examDate=document.getElementById("examDate").value;state.target=document.getElementById("target").value;save();renderCountdown();document.getElementById("settingsFeedback").textContent="Settings saved ♡"}
+document.getElementById("examDate").value=state.examDate;document.getElementById("target").value=state.target;
+renderUnits();renderVocab();renderBank();renderHome();renderProgress();
+</script>
+</body></html>
